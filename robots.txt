@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jwbtsaferi.github.io/portal-texaspokerapp-com/sitemap.xml

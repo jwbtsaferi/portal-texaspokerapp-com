@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德州扑克app · 玩法与资讯介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fce9d8 0%, #f7d5b5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            color: #2c221b;
+        }
+
+        .page-wrapper {
+            max-width: 820px;
+            width: 100%;
+        }
+
+        /* 白色内容卡片 — 主容器 */
+        .card {
+            background: #fffdf9;
+            border-radius: 32px;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 12px 36px rgba(120, 70, 40, 0.15);
+            backdrop-filter: blur(2px);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card + .card {
+            margin-top: 2rem;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            text-align: center;
+            padding: 1.8rem 1rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #8b5a2b, #bd7e4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #5f4030;
+            background: #f5e6da;
+            display: inline-block;
+            padding: 0.25rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 450;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            font-size: 1.1rem;
+            color: #4a342a;
+            max-width: 660px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 通用标题 */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #7a512e;
+            border-left: 6px solid #cb9a6b;
+            padding-left: 1rem;
+        }
+
+        .section-title-sm {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #65412b;
+            margin-bottom: 0.6rem;
+        }
+
+        /* 优势网格 */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.6rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .grid-item {
+            background: #f7ede5;
+            border-radius: 18px;
+            padding: 1.2rem 1.2rem 1.2rem 1.6rem;
+            box-shadow: inset 0 0 0 1px rgba(255, 235, 215, 0.6);
+        }
+
+        .grid-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #7a4e2e;
+            margin-bottom: 0.3rem;
+        }
+
+        .grid-item p {
+            font-size: 0.98rem;
+            color: #3f2e22;
+        }
+
+        /* 说明区 + FAQ 摘要共用列表样式 */
+        .faq-list, .note-list {
+            list-style: none;
+            margin: 1.2rem 0 0.2rem;
+        }
+
+        .faq-list li, .note-list li {
+            padding: 0.7rem 0 0.7rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid #eedccc;
+        }
+
+        .faq-list li:last-child, .note-list li:last-child {
+            border-bottom: none;
+        }
+
+        .faq-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #b37844;
+            font-weight: bold;
+        }
+
+        .note-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0.3rem;
+            color: #bf7f4a;
+            font-size: 1.4rem;
+            line-height: 1.2;
+        }
+
+        .faq-q {
+            font-weight: 550;
+            color: #593f2b;
+            display: block;
+        }
+
+        .faq-a {
+            display: block;
+            margin-top: 0.15rem;
+            color: #3f3229;
+        }
+
+        /* 底部链接区 */
+        .footer-links {
+            margin-top: 1.8rem;
+            padding-top: 1.2rem;
+            border-top: 2px dashed #dcc1ae;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.8rem 1.8rem;
+            font-size: 0.98rem;
+        }
+
+        .footer-links a {
+            color: #7a4e2e;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            background: #f3e3d6;
+            transition: background 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+
+        .footer-links a:hover {
+            background: #e4cdbb;
+            box-shadow: 0 2px 6px rgba(120, 60, 30, 0.2);
+        }
+
+        .footer-links .inline-link {
+            background: transparent;
+            padding: 0 0.15rem;
+            border-radius: 0;
+            font-weight: 600;
+            color: #8b5a2b;
+            white-space: normal;
+        }
+
+        .footer-links .inline-link:hover {
+            background: transparent;
+            text-decoration: underline;
+            box-shadow: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 24px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.35rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .footer-links a {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .hero .sub {
+                font-size: 1rem;
+            }
+        }
+
+        /* 小装饰 */
+        .badge-soft {
+            background: #e2cebd;
+            color: #3b2b1f;
+            border-radius: 40px;
+            padding: 0.15rem 0.9rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- Hero 区 -->
+    <div class="card hero">
+        <h1>♠️ 德州扑克app · 玩法与资讯</h1>
+        <div class="sub">快速识别 · 可靠介绍</div>
+        <p>这是一个围绕<strong>德州扑克app</strong>整理的综合页面，帮你快速了解牌桌规则、常见疑问以及实用的对战提示。内容简明，适合刚接触或希望梳理细节的玩家。</p>
+    </div>
+
+    <!-- 优势区 -->
+    <div class="card">
+        <div class="section-title">为什么选这个方向</div>
+        <div class="grid-2col">
+            <div class="grid-item">
+                <h3>📘 规则清晰</h3>
+                <p>翻牌、转牌、河牌流程完整说明，位置与下注轮次一目了然，减少新手困惑。</p>
+            </div>
+            <div class="grid-item">
+                <h3>🎯 场景匹配</h3>
+                <p>无论是线上快速局还是线下朋友局，都能找到对应的策略参考和备选方案。</p>
+            </div>
+            <div class="grid-item">
+                <h3>🧠 术语速查</h3>
+                <p>check、raise、fold、all-in 等常用动作附带简单解释，边看边用。</p>
+            </div>
+            <div class="grid-item">
+                <h3>📱 多端适配</h3>
+                <p>页面在手机、平板、电脑上都能顺畅阅读，随时随地回顾重点。</p>
+            </div>
+        </div>
+        <p style="margin-top:1.2rem; color:#5d4232;">所有内容均来自公开经验整理，不存在诱导或夸大成分，请根据自己的判断参考使用。</p>
+    </div>
+
+    <!-- 说明区 + 场景提示 -->
+    <div class="card">
+        <div class="section-title">使用场景与提示</div>
+        <ul class="note-list">
+            <li><strong>新手入局</strong> – 先熟悉手牌强度与位置概念，避免频繁参与边缘底池。</li>
+            <li><strong>短码策略</strong> – 筹码较浅时适当收紧范围，利用翻前全压增加弃牌率。</li>
+            <li><strong>读牌练习</strong> – 注意公共牌结构以及对手的下注尺度，逐步培养范围推测习惯。</li>
+            <li><strong>情绪管理</strong> – 连续损失几手后建议短暂休息，保持冷静判断。</li>
+        </ul>
+        <div style="margin-top:1rem; background:#f2e4d9; border-radius:20px; padding:0.8rem 1.2rem;">
+            <span style="font-weight:600; color:#68462c;">💡 小提醒：</span>
+            任何扑克app都应理性使用，设定好时间与资金限额，享受游戏本身的乐趣。
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="card">
+        <div class="section-title">FAQ 摘要</div>
+        <ul class="faq-list">
+            <li>
+                <span class="faq-q">❓ 德州扑克app 与现场局最大区别？</span>
+                <span class="faq-a">线上节奏更快，可同时多桌；但缺少肢体语言，需要更依赖下注模式分析。</span>
+            </li>
+            <li>
+                <span class="faq-q">❓ 是否必须购买筹码才能开始？</span>
+                <span class="faq-a">大部分app提供免费体验场，虚拟筹码练习；真实货币场需依据当地法规。</span>
+            </li>
+            <li>
+                <span class="faq-q">❓ 如何快速提升翻前决策？</span>
+                <span class="faq-a">记住简单范围表（如 UTG 只打 10% 手牌），然后根据对手调整。</span>
+            </li>
+            <li>
+                <span class="faq-q">❓ 页面内容有官方背书吗？</span>
+                <span class="faq-a">这里是整理后的玩家向介绍，不代具体app运营方，仅供学习参考。</span>
+            </li>
+        </ul>
+        <div style="text-align:right; margin-top:0.8rem; color:#7a5a42; font-size:0.9rem;">—— 更多细节可自行探索</div>
+    </div>
+
+    <!-- 底部链接区（包含一个严格文本的“德州扑克app”链接） -->
+    <div class="card" style="padding-bottom:2rem;">
+        <div class="footer-links">
+            <span>🔗 主站：</span>
+            <a href="https://portal-texaspokerapp.com">德州扑克app</a>
+            <span>|</span>
+            <a href="#">玩法基础</a>
+            <a href="#">术语表</a>
+            <a href="#">策略随笔</a>
+        </div>
+        <p style="margin-top:1.2rem; font-size:0.9rem; text-align:center; color:#6a4e3a;">
+            本页面为独立介绍页，内容仅供参考。如需直接了解相关 app，可访问上方
+            <a href="https://portal-texaspokerapp.com" class="inline-link">德州扑克app</a>
+            链接获取更多信息。
+        </p>
+        <p style="margin-top:0.6rem; font-size:0.8rem; text-align:center; color:#8a6e5a; letter-spacing:0.3px;">
+            · 页面内容定期修订 · 无诱导承诺 · 保持客观 ·
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
